@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+
+<body>
+
+    <h2>Create Order</h2>
+
+    <input id="vendor" placeholder="Vendor Name"><br><br>
+    <input id="price" placeholder="Price"><br><br>
+    <input id="qty" placeholder="Quantity"><br><br>
+
+    <button onclick="createOrder()">Submit</button>
+
+    <script>
+        function createOrder() {
+            fetch('http://127.0.0.1:5000/create-order', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    vendor: document.getElementById('vendor').value,
+                    items: [{
+                        price: document.getElementById('price').value,
+                        qty: document.getElementById('qty').value
+                    }]
+                })
+            }).then(res => res.json())
+                .then(data => alert("Total: " + data.total));
+        }
+    </script>
+
+</body>
+
+</html>
